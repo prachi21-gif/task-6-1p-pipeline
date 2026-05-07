@@ -1,0 +1,42 @@
+name: SIT223 Task 6.1P DevOps Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+env:
+  TEST_ENVIRONMENT: testing
+  PRODUCTION_ENVIRONMENT: production
+
+jobs:
+  devops-pipeline:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Code Quality Check
+        run: |
+          echo "Check the quality of the code"
+
+      - name: Deploy to Testing Environment
+        run: |
+          echo "Deploy the application to a testing environment specified by the environment variable"
+          echo "Testing environment: $TEST_ENVIRONMENT"
+
+      - name: Approval Stage
+        run: |
+          echo "Waiting for manual approval simulation..."
+          sleep 10
+          echo "Approval completed after 10 seconds"
+
+      - name: Deploy to Production
+        run: |
+          echo "Deploying the code to the production environment: $PRODUCTION_ENVIRONMENT"
+
+      - name: Pipeline Completed
+        run: |
+          echo "Pipeline executed successfully"
